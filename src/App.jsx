@@ -72,16 +72,16 @@ function HardwareCard(props) {
 
 function Sidebar({ activePage, onNavigate }) {
 
-const pages = [
-  "Overview",
-  "CPU",
-  "Memory",
-  "GPU",
-  "Storage",
-  "Network",
-  "Processes",
-  "Settings",
-];
+  const pages = [
+    "Overview",
+    "CPU",
+    "Memory",
+    "GPU",
+    "Storage",
+    "Network",
+    "Processes",
+    "Settings",
+  ];
   return (
     <aside className="sidebar">
       <h2>Fathan Monitor</h2>
@@ -104,7 +104,47 @@ const pages = [
     </aside >
   );
 }
+function PageContent({ activePage }) {
+  if (activePage === "CPU")
+    return (
+      <div>
+        <h2>CPU Monitor</h2>
+        <CpuChart />
+      </div>
+    )
 
+      if (activePage === "Memory")
+    return (
+      <div>
+        <h2>Memory Monitor</h2>
+        <p>Memory screen</p>
+      </div>
+    )
+
+          if (activePage === "GPU")
+    return (
+      <div>
+        <h2>GPU Monitor</h2>
+        <p>GPU monitoring will be implemented here.</p>
+      </div>
+    )
+
+              if (activePage === "Storage")
+    return (
+      <div>
+        <h2>Storage Monitor</h2>
+        <p>Storage monitoring will be implemented here.</p>
+      </div>
+    )
+
+
+  return (
+    <div>
+      <h2>{activePage}</h2>
+      <p>This page is under devlopment</p>
+    </div>
+  )
+}
 function App() {
 
   // Remember which dashboard page is currently selected.
@@ -126,6 +166,7 @@ function App() {
       <main className="main-content">
 
         {/* Display the selected page title */}
+        <PageContent activePage={activePage}></PageContent>
         <h1>{activePage}</h1>
 
         {/* Display the dashboard only on Overview */}

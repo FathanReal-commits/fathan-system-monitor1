@@ -104,7 +104,66 @@ function Sidebar({ activePage, onNavigate }) {
     </aside >
   );
 }
+
+function Network() {
+  return (
+    <div className="overview">
+        <h2>Network</h2>
+        <div className="hardware-grid">
+           <HardwareCard
+          name="Wi-Fi"
+          model="Realtek T2U"
+          usage="120 Mbps"
+        />
+
+
+        </div>
+
+    </div>
+  );
+}
+
+function Overview() {
+  return (
+    <div className="overview">
+        <h2>System overview</h2>
+        <div className="hardware-grid">
+           <HardwareCard
+          name="CPU"
+          model="Intel Core i5-10400F"
+          usage="24%"
+        />
+
+        <HardwareCard
+          name="RAM"
+          model="34GB DDR4"
+          usage="45%"
+        />
+
+        <HardwareCard
+          name="GPU"
+          model="GTX 1050 Ti"
+          usage="18%"
+        />
+
+        <HardwareCard
+          name="Storage"
+          model="512GB SSD"
+          usage="62%"
+        />
+        </div>
+        <CpuChart/>
+    </div>
+  );
+}
 function PageContent({ activePage }) {
+
+    if (activePage === "Overview")
+    return  <Overview/>;
+
+        if (activePage === "Network")
+    return  <Network/>;
+    
   if (activePage === "CPU")
     return (
       <div>
@@ -113,7 +172,7 @@ function PageContent({ activePage }) {
       </div>
     )
 
-      if (activePage === "Memory")
+  if (activePage === "Memory")
     return (
       <div>
         <h2>Memory Monitor</h2>
@@ -121,7 +180,7 @@ function PageContent({ activePage }) {
       </div>
     )
 
-          if (activePage === "GPU")
+  if (activePage === "GPU")
     return (
       <div>
         <h2>GPU Monitor</h2>
@@ -129,7 +188,7 @@ function PageContent({ activePage }) {
       </div>
     )
 
-              if (activePage === "Storage")
+  if (activePage === "Storage")
     return (
       <div>
         <h2>Storage Monitor</h2>

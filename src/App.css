@@ -1,9 +1,26 @@
+:root  {
+     --background: #f1f5f9;
+  --card-background: #ffffff;
+  --text-color: #1e293b;
+  --border-color: #e2e8f0;
+
+  /* Dark theme colors */
+[data-theme="dark"] {
+  --background: #0f172a;
+  --card-background: #1e293b;
+  --text-color: #f8fafc;
+  --border-color: #334155;
+}
+}
+
 body {
     background-color: #668676;
 }
 .app {
- display: flex;
- min-height: 100vh;
+  display: flex;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text-color);
 }
 .hardware-grid {
     display: grid;
@@ -11,25 +28,23 @@ body {
     gap: 30px;
 }
 .hardware-card {
-    color: white;
-    background: rgb(51, 41, 63);
-    padding: 20px;
-    border-radius: 16px;
-    border: 1px solid black;
+  background: var(--card-background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  padding: 20px;
+  border-radius: 12px;
 }
 
 .cart-container {
-    margin-top:  30px;
-    padding: 20px;
-    background: #FAFAFA;
-    border-radius: 3px;
-    border: 1px solid #ddd;
+  background: var(--card-background);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
 }
 .sidebar {
     width: 200px;
     padding: 20px;
     background: 1e293b;
-    color: white;
+   
 }
 .sidebar nav p {
     padding: 10px;
@@ -48,7 +63,7 @@ body {
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: white;
+   
     text-align: left;
     cursor: pointer;
 }

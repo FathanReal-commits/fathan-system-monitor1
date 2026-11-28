@@ -9,6 +9,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
+import { setTheme } from "@tauri-apps/api/app";
 
 function CpuChart() {
   const [cpuData, setCpuData] = useState([
@@ -108,16 +109,16 @@ function Sidebar({ activePage, onNavigate }) {
 function Network() {
   return (
     <div className="overview">
-        <h2>Network</h2>
-        <div className="hardware-grid">
-           <HardwareCard
+      <h2>Network</h2>
+      <div className="hardware-grid">
+        <HardwareCard
           name="Wi-Fi"
           model="Realtek T2U"
           usage="120 Mbps"
         />
 
 
-        </div>
+      </div>
 
     </div>
   );
@@ -126,9 +127,9 @@ function Network() {
 function Overview() {
   return (
     <div className="overview">
-        <h2>System overview</h2>
-        <div className="hardware-grid">
-           <HardwareCard
+      <h2>System overview</h2>
+      <div className="hardware-grid">
+        <HardwareCard
           name="CPU"
           model="Intel Core i5-10400F"
           usage="24%"
@@ -151,19 +152,19 @@ function Overview() {
           model="512GB SSD"
           usage="62%"
         />
-        </div>
-        <CpuChart/>
+      </div>
+      <CpuChart />
     </div>
   );
 }
 function PageContent({ activePage }) {
 
-    if (activePage === "Overview")
-    return  <Overview/>;
+  if (activePage === "Overview")
+    return <Overview />;
 
-        if (activePage === "Network")
-    return  <Network/>;
-    
+  if (activePage === "Network")
+    return <Network />;
+
   if (activePage === "CPU")
     return (
       <div>
@@ -212,8 +213,10 @@ function App() {
   // Store the simulated GPU usage.
   const [gpuUsage, setGpuUsage] = useState(18);
 
+  const  [theme, setTheme] = useState("light");
+
   return (
-    <div className="app">
+    <div className="app"  data-theme={theme}>
 
       {/* Sidebar navigation */}
       <Sidebar
@@ -223,6 +226,12 @@ function App() {
 
       {/* Main application content */}
       <main className="main-content">
+        <button
+          onClick={() => {
+            setTheme(theme === "light" ? "dark" : "light");
+          }}>
+          Switch Theme
+        </button>
 
         {/* Display the selected page title */}
         <PageContent activePage={activePage}></PageContent>

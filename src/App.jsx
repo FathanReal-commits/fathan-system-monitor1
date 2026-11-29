@@ -1,3 +1,5 @@
+// Import Tauri's command invocation API.
+import { invoke } from "@tauri-apps/api/core";
 import { useState, useEffect } from "react";
 import "./App.css";
 import {
@@ -9,7 +11,7 @@ import {
   Tooltip,
   ResponsiveContainer
 } from "recharts";
-import { setTheme } from "@tauri-apps/api/app";
+
 
 function CpuChart() {
   const [cpuData, setCpuData] = useState([
@@ -207,16 +209,36 @@ function PageContent({ activePage }) {
 }
 function App() {
 
-  // Remember which dashboard page is currently selected.
+  // Store the response received from Rust.
+  const [rustMessage, setRustMessage] = useState("");
+
+  // Store the currently selected navigation page.
   const [activePage, setActivePage] = useState("Overview");
 
-  // Store the simulated GPU usage.
-  const [gpuUsage, setGpuUsage] = useState(18);
+  // Store the current application theme.
+  const [theme, setTheme] = useState("light");
 
-  const  [theme, setTheme] = useState("light");
+  // Function that communicates with the Rust backend.
+  async function callRust() {
 
+    try {
+      // Invoke the Rust command named "greet".
+      const response = await invoke("greet", {
+        name: "Fathan"
+      });
+
+      // Save the Rust response in React state.
+      setRustMessage(response);
+
+    } catch (error) {
+      // Display an error if the Rust command fails.
+      console.error("Rust command failed:", error);
+    }
+  }
+
+  // Render the application interface.
   return (
-    <div className="app"  data-theme={theme}>
+    <div className="app" data-theme={theme}>
 
       {/* Sidebar navigation */}
       <Sidebar
@@ -226,56 +248,26 @@ function App() {
 
       {/* Main application content */}
       <main className="main-content">
+
+        {/* Button that calls Rust */}
+        <button onClick={callRust}>
+          Test Rust Connection
+        </button>
+
+        {/* Display Rust's response */}
+        <p>{rustMessage}</p>
+
+        {/* Switch between light and dark themes */}
         <button
           onClick={() => {
             setTheme(theme === "light" ? "dark" : "light");
-          }}>
+          }}
+        >
           Switch Theme
         </button>
 
-        {/* Display the selected page title */}
-        <PageContent activePage={activePage}></PageContent>
-        <h1>{activePage}</h1>
-
-        {/* Display the dashboard only on Overview */}
-        {activePage === "Overview" && (
-          <>
-
-            <p>Welcome to your system dashboard.</p>
-
-            {/* Hardware information cards */}
-            <div className="hardware-grid">
-
-              <HardwareCard
-                name="GPU"
-                model="GTX 1050 Ti"
-                usage={`${gpuUsage}%`}
-              />
-
-              <HardwareCard
-                name="CPU"
-                model="Intel Core i5-10400F"
-                usage="24%"
-              />
-
-              <HardwareCard
-                name="RAM"
-                model="34GB DDR4"
-                usage="45%"
-              />
-
-            </div>
-
-            {/* CPU history chart */}
-            <CpuChart />
-
-            {/* Demonstration GPU usage button */}
-            <button onClick={() => setGpuUsage(gpuUsage + 5)}>
-              Increase GPU Usage
-            </button>
-
-          </>
-        )}
+        {/* Display the selected monitoring page */}
+        <PageContent activePage={activePage} />
 
       </main>
     </div>

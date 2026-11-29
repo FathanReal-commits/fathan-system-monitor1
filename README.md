@@ -2,7 +2,7 @@
 
 A desktop application for monitoring hardware status. This project is built with Tauri, React, and Recharts as a system monitor interface prototype.
 
-## Fitur
+## Feature
 
 - Navigation between Overview, CPU, Memory, GPU, Storage, Network, Processes, and Settings pages
 - Hardware summary cards
@@ -12,7 +12,7 @@ A desktop application for monitoring hardware status. This project is built with
 
 > Some interface data is currently static or example data. Direct hardware monitoring through the operating system has not yet been fully implemented.
 
-## Teknologi
+## Technology
 
 - [Tauri 2](https://tauri.app/) for the desktop application
 - [React 19](https://react.dev/) for the user interface
@@ -20,7 +20,7 @@ A desktop application for monitoring hardware status. This project is built with
 - [Recharts](https://recharts.org/) for charts
 - [Rust](https://www.rust-lang.org/) for the application backend
 
-## Persyaratan
+## Requirement
 
 Make sure your system has:
 
@@ -30,7 +30,7 @@ Make sure your system has:
 
 See the [Tauri prerequisite guide](https://tauri.app/start/prerequisites/) if Tauri cannot run on your system.
 
-## Instalasi
+## Installation
 
 1. Clone this repository:
 
@@ -45,7 +45,7 @@ See the [Tauri prerequisite guide](https://tauri.app/start/prerequisites/) if Ta
    npm install
    ```
 
-## Menjalankan Aplikasi
+## Running Application
 
 Run the application in development mode:
 

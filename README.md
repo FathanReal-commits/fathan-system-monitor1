@@ -1,45 +1,45 @@
 # Fathan System Monitor
 
-Aplikasi desktop untuk memantau status perangkat keras. Proyek ini dibangun dengan Tauri, React, dan Recharts sebagai prototipe antarmuka sistem monitor.
+A desktop application for monitoring hardware status. This project is built with Tauri, React, and Recharts as a system monitor interface prototype.
 
 ## Fitur
 
-- Navigasi halaman Overview, CPU, Memory, GPU, Storage, Network, Processes, dan Settings
-- Tampilan ringkasan perangkat keras
-- Grafik penggunaan CPU secara berkala menggunakan Recharts
-- Tema terang dan gelap
-- Integrasi frontend React dengan perintah backend Rust
+- Navigation between Overview, CPU, Memory, GPU, Storage, Network, Processes, and Settings pages
+- Hardware summary cards
+- Periodic CPU usage chart using Recharts
+- Light and dark themes
+- React frontend integration with Rust backend commands
 
-> Saat ini sebagian data pada antarmuka masih berupa data statis atau data contoh. Pemantauan perangkat keras secara langsung dari sistem operasi belum sepenuhnya diimplementasikan.
+> Some interface data is currently static or example data. Direct hardware monitoring through the operating system has not yet been fully implemented.
 
 ## Teknologi
 
-- [Tauri 2](https://tauri.app/) untuk aplikasi desktop
-- [React 19](https://react.dev/) untuk antarmuka pengguna
-- [Vite](https://vite.dev/) untuk pengembangan frontend
-- [Recharts](https://recharts.org/) untuk visualisasi grafik
-- [Rust](https://www.rust-lang.org/) untuk backend aplikasi
+- [Tauri 2](https://tauri.app/) for the desktop application
+- [React 19](https://react.dev/) for the user interface
+- [Vite](https://vite.dev/) for frontend development
+- [Recharts](https://recharts.org/) for charts
+- [Rust](https://www.rust-lang.org/) for the application backend
 
 ## Persyaratan
 
-Pastikan perangkat Anda telah memasang:
+Make sure your system has:
 
-- Node.js dan npm
-- Rust dan Cargo
-- Dependensi pengembangan platform Tauri yang sesuai dengan sistem operasi
+- Node.js and npm
+- Rust and Cargo
+- The Tauri platform dependencies for your operating system
 
-Lihat [panduan prasyarat Tauri](https://tauri.app/start/prerequisites/) jika Tauri belum dapat dijalankan.
+See the [Tauri prerequisite guide](https://tauri.app/start/prerequisites/) if Tauri cannot run on your system.
 
 ## Instalasi
 
-1. Kloning repositori ini:
+1. Clone this repository:
 
    ```bash
    git clone https://github.com/FathanReal-commits/fathan-system-monitor1.git
    cd fathan-system-monitor1
    ```
 
-2. Pasang dependensi frontend:
+2. Install frontend dependencies:
 
    ```bash
    npm install
@@ -47,44 +47,44 @@ Lihat [panduan prasyarat Tauri](https://tauri.app/start/prerequisites/) jika Tau
 
 ## Menjalankan Aplikasi
 
-Jalankan aplikasi dalam mode pengembangan:
+Run the application in development mode:
 
 ```bash
 npm run tauri dev
 ```
 
-Perintah tersebut menjalankan frontend Vite dan membuka jendela aplikasi Tauri.
+This command starts the Vite frontend and opens the Tauri application window.
 
-## Skrip yang Tersedia
+## Available Scripts
 
-| Perintah | Fungsi |
+| Command | Function |
 | --- | --- |
-| `npm run dev` | Menjalankan frontend Vite |
-| `npm run build` | Membuat build produksi frontend |
-| `npm run preview` | Meninjau build frontend secara lokal |
-| `npm run tauri dev` | Menjalankan aplikasi Tauri dalam mode pengembangan |
-| `npm run tauri build` | Membuat paket aplikasi desktop |
+| `npm run dev` | Starts the Vite frontend |
+| `npm run build` | Creates a production frontend build |
+| `npm run preview` | Previews the frontend build locally |
+| `npm run tauri dev` | Runs the Tauri application in development mode |
+| `npm run tauri build` | Builds the desktop application package |
 
-## Struktur Proyek
+## Project Structure
 
 ```text
 .
-├── src/                 # Kode frontend React
-├── src-tauri/           # Backend Rust dan konfigurasi Tauri
+├── src/                 # React frontend code
+├── src-tauri/           # Rust backend and Tauri configuration
 │   ├── src/
 │   └── tauri.conf.json
-├── public/              # Aset publik
+├── public/              # Public assets
 ├── package.json
 └── vite.config.js
 ```
 
-## Pengembangan
+## Development
 
-Komponen antarmuka utama berada di `src/App.jsx`, sementara styling aplikasi berada di `src/App.css`. Perintah Rust dapat ditambahkan pada `src-tauri/src/lib.rs`, kemudian dipanggil dari React dengan `invoke` dari `@tauri-apps/api/core`.
+The main interface components are in `src/App.jsx`, while the application styles are in `src/App.css`. Rust commands can be added to `src-tauri/src/lib.rs` and invoked from React using `invoke` from `@tauri-apps/api/core`.
 
 ## Roadmap
 
-- Mengambil data CPU, RAM, GPU, penyimpanan, dan jaringan secara langsung
-- Menambahkan grafik penggunaan RAM dan perangkat keras lainnya
-- Menghubungkan daftar proses dengan proses aktif pada sistem
-- Menyempurnakan responsif dan konsistensi antarmuka
+- Retrieve CPU, RAM, GPU, storage, and network data directly from the system
+- Add RAM and other hardware usage charts
+- Connect the process list to active system processes
+- Improve interface responsiveness and consistency

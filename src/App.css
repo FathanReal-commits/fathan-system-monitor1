@@ -63,7 +63,7 @@ body {
     border: none;
     border-radius: 8px;
     background: transparent;
-   
+    color: var(--text-color);
     text-align: left;
     cursor: pointer;
 }

@@ -28,3 +28,4 @@ pub fn run() {
         // Display an error if startup fails.
         .expect("error while running tauri application");
 }
+

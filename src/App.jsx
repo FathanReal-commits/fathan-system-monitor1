@@ -87,7 +87,7 @@ function Sidebar({ activePage, onNavigate }) {
   ];
   return (
     <aside className="sidebar">
-      <h2>Fathan Monitor</h2>
+      <h2>Sysora</h2>
       <nav>
         {/* Generate one navigation button for each page. */}
         {pages.map((page) => (
